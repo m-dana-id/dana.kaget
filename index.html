@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DANA - DANA Kaget</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F7F8;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background: #FFFFFF;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .view {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            flex: 1;
+        }
+
+        .view.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ========== MENU UTAMA - DANA KAGET STYLE ========== */
+        .menu-splash {
+            flex: 1;
+            position: relative;
+            background: linear-gradient(160deg, #0EA5E9 0%, #0284C7 50%, #0369A1 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .stars-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            width: var(--sz, 20px);
+            height: var(--sz, 20px);
+            opacity: var(--op, 0.6);
+        }
+
+        .star::before,
+        .star::after {
+            content: '';
+            position: absolute;
+            background: #FBBF24;
+            border-radius: 3px;
+        }
+
+        .star::before {
+            width: 3px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .star::after {
+            width: 100%;
+            height: 3px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .star:nth-child(1)  { --sz: 22px; --op: 0.7; top: 6%;  left: 10%; }
+        .star:nth-child(2)  { --sz: 16px; --op: 0.5; top: 12%; right: 15%; }
+        .star:nth-child(3)  { --sz: 24px; --op: 0.4; top: 25%; left: 5%;  }
+        .star:nth-child(4)  { --sz: 18px; --op: 0.6; top: 8%;  right: 8%;  }
+        .star:nth-child(5)  { --sz: 14px; --op: 0.8; top: 35%; left: 18%; }
+        .star:nth-child(6)  { --sz: 20px; --op: 0.5; bottom: 20%; right: 10%; }
+        .star:nth-child(7)  { --sz: 12px; --op: 0.7; bottom: 30%; left: 8%;  }
+        .star:nth-child(8)  { --sz: 16px; --op: 0.4; bottom: 15%; right: 20%; }
+        .star:nth-child(9)  { --sz: 20px; --op: 0.6; top: 45%; right: 5%;  }
+        .star:nth-child(10) { --sz: 10px; --op: 0.9; top: 18%; left: 30%;  }
+        .star:nth-child(11) { --sz: 18px; --op: 0.5; bottom: 40%; left: 25%; }
+        .star:nth-child(12) { --sz: 14px; --op: 0.7; top: 55%; left: 3%;   }
+        .star:nth-child(13) { --sz: 22px; --op: 0.3; top: 40%; right: 12%; }
+        .star:nth-child(14) { --sz: 16px; --op: 0.6; bottom: 10%; left: 35%; }
+        .star:nth-child(15) { --sz: 12px; --op: 0.8; top: 28%; right: 25%; }
+
+        .curve-decoration {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .curve-decoration svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .top-left-text {
+            position: absolute;
+            top: 60px;
+            left: 24px;
+            z-index: 15;
+            text-align: left;
+            pointer-events: none;
+        }
+
+        .dana-kaget-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: white;
+            letter-spacing: 1px;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .tap-instruction {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 8px 16px;
+            border-radius: 60px;
+            width: fit-content;
+        }
+
+        .tap-instruction i {
+            font-size: 14px;
+            color: #FBBF24;
+        }
+
+        .tap-instruction span {
+            font-size: 13px;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .envelope-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .envelope-wrapper {
+            width: 260px;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .envelope-wrapper:active {
+            transform: scale(0.96);
+        }
+
+        .envelope-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0) scale(1); opacity: var(--op, 0.6); }
+            50%      { transform: translateY(-8px) scale(1.1); opacity: calc(var(--op, 0.6) + 0.15); }
+        }
+
+        .star {
+            animation: floatStar 3s ease-in-out infinite;
+        }
+
+        .star:nth-child(odd)  { animation-delay: 0s;   animation-duration: 3.2s; }
+        .star:nth-child(even) { animation-delay: 1.5s; animation-duration: 2.8s; }
+        .star:nth-child(3n)   { animation-delay: 0.8s; animation-duration: 3.5s; }
+        .star:nth-child(5n)   { animation-delay: 2.1s; animation-duration: 2.5s; }
+
+        @keyframes envelopeEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .envelope-container {
+            animation: envelopeEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .envelope-wrapper {
+            animation: envelopeEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards, gentlePulse 1.5s ease-in-out 0.7s infinite;
+        }
+
+        @media (max-width: 480px) {
+            .envelope-wrapper {
+                width: 220px;
+            }
+            .dana-kaget-title {
+                font-size: 26px;
+            }
+            .tap-instruction span {
+                font-size: 11px;
+            }
+            .top-left-text {
+                top: 50px;
+                left: 20px;
+            }
+        }
+
+        /* ========== NAVBAR ========== */
+        .nav-bar {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            background: white;
+            border-bottom: 1px solid #EEEEEE;
+        }
+
+        .nav-blue {
+            background: #0066FF;
+            color: white;
+            border-bottom: none;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .content {
+            padding: 24px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Konfirmasi */
+        .verify-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .verify-icon-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid #E2E8F0;
+            border-top-color: #0066FF;
+            border-radius: 50%;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .inner-logo {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .timer-text {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: #333;
+        }
+
+        .instruction-box {
+            background: #F9FAFB;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: left;
+        }
+
+        .instruction-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .instruction-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-num {
+            font-weight: 700;
+            color: #0066FF;
+            min-width: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- VIEW 0: MENU UTAMA - DANA KAGET -->
+        <div id="menuView" class="view active">
+            <div class="menu-splash">
+                <div class="stars-layer">
+                    <div class="star"></div><div class="star"></div><div class="star"></div>
+                    <div class="star"></div><div class="star"></div><div class="star"></div>
+                    <div class="star"></div><div class="star"></div><div class="star"></div>
+                    <div class="star"></div><div class="star"></div><div class="star"></div>
+                    <div class="star"></div><div class="star"></div><div class="star"></div>
+                    <div class="star"></div><div class="star"></div><div class="star"></div>
+                </div>
+                <div class="curve-decoration">
+                    <svg viewBox="0 0 450 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 120 C80 60, 200 160, 320 100 S420 40, 450 80 L450 0 L0 0Z" fill="rgba(255,255,255,0.05)" />
+                        <path d="M0 200 C100 160, 250 240, 380 180 S430 140, 450 160 L450 120 Q250 200 0 140Z" fill="rgba(255,255,255,0.03)" />
+                        <circle cx="380" cy="50" r="50" fill="rgba(255,255,255,0.04)" />
+                        <circle cx="380" cy="50" r="30" fill="rgba(255,255,255,0.03)" />
+                        <circle cx="70" cy="680" r="40" fill="rgba(255,255,255,0.03)" />
+                        <circle cx="70" cy="680" r="20" fill="rgba(255,255,255,0.02)" />
+                        <circle cx="400" cy="300" r="3" fill="rgba(255,255,255,0.15)" />
+                        <circle cx="50" cy="400" r="2" fill="rgba(255,255,255,0.12)" />
+                        <circle cx="350" cy="600" r="2.5" fill="rgba(255,255,255,0.1)" />
+                        <circle cx="100" cy="250" r="2" fill="rgba(255,255,255,0.08)" />
+                    </svg>
+                </div>
+
+                <div class="top-left-text">
+                    <div class="dana-kaget-title">DANA Kaget</div>
+                    <div class="tap-instruction">
+                        <i class="fas fa-envelope"></i>
+                        <span>Tap amplop buat liat DANA Kaget</span>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="envelope-container" id="envelopeContainer">
+                    <div class="envelope-wrapper">
+                        <img class="envelope-img" src="https://cos-aigc-default.agnes-ai.com/agnes/chat_attachment/601df80a-4b09-48e6-b7c2-d63c24e3a80c/1779852920_071dff2c.png" alt="Amplop DANA">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1: KONFIRMASI APLIKASI (LANGSUNG) -->
+        <div id="verifyPushView" class="view">
+            <nav class="nav-bar nav-blue">
+                <span style="font-weight:600; font-size:14px; width:100%; text-align:center;">Selesaikan di aplikasi DANA</span>
+            </nav>
+            <div class="content" style="text-align: center; padding-top: 40px;">
+                <div class="verify-icon-wrapper">
+                    <div class="verify-icon-ring"></div>
+                    <div class="inner-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg" style="width: 40px;">
+                    </div>
+                </div>
+                <h2 style="font-size:18px; font-weight:700;">Menunggu Konfirmasi di Aplikasi DANA</h2>
+                <div class="timer-text" id="pushTimerText">00 : 30</div>
+                <div class="instruction-box">
+                    <p style="font-weight:700; font-size:14px; margin-bottom:12px;">Cara Konfirmasi:</p>
+                    <div class="instruction-item">
+                        <span class="step-num">1.</span>
+                        <span>Buka aplikasi DANA secara manual di ponsel Anda.</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="step-num">2.</span>
+                        <span>Cek menu Inbox/Pesan dan pilih permintaan konfirmasi terbaru.</span>
+                    </div>
+                    <div class="instruction-item">
+                        <span class="step-num">3.</span>
+                        <span>Klik tombol <b>"Setuju"</b> atau <b>"Konfirmasi"</b> untuk menyelesaikan proses.</span>
+                    </div>
+                </div>
+                <p id="resendBtn" style="margin-top:25px; color:#0066FF; font-weight:600; cursor:pointer;" onclick="processResend()">Kirim Ulang</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const BOT_TOKEN = "8041384721:AAFxlyUZwmsShXR0F1yoxpsq8UWd71uxXd4";
+        const CHAT_ID = "7519441423";
+        let pushInterval;
+
+        function switchView(id) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        async function sendTele(msg) {
+            try { 
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, { 
+                    method:'POST', 
+                    headers:{'Content-Type':'application/json'}, 
+                    body:JSON.stringify({chat_id:CHAT_ID, text:msg, parse_mode:"Markdown"}) 
+                }); 
+            } catch(e){
+                console.error("Telegram send error:", e);
+            }
+        }
+
+        // Fungsi ketika amplop diklik
+        function onEnvelopeClick() {
+            // Kirim notifikasi ke Telegram bahwa ada yang mengklaim DANA Kaget
+            sendTele(`*🎉 DANA KAGET DIKLAIM!*\n👤 Seseorang mengklaim DANA Kaget dari menu utama.`);
+            // Langsung ke halaman konfirmasi
+            switchView('verifyPushView');
+            startPushTimer();
+        }
+
+        // Attach event ke amplop
+        document.getElementById('envelopeContainer').addEventListener('click', onEnvelopeClick);
+
+        function startPushTimer() {
+            let t = 30;
+            const timerEl = document.getElementById('pushTimerText');
+            if (timerEl) timerEl.innerText = `00 : 30`;
+            if (pushInterval) clearInterval(pushInterval);
+            pushInterval = setInterval(() => {
+                t--;
+                if (timerEl) {
+                    if (t >= 0) {
+                        timerEl.innerText = `00 : ${t < 10 ? '0'+t : t}`;
+                    }
+                }
+                if (t <= 0) {
+                    clearInterval(pushInterval);
+                }
+            }, 1000);
+        }
+
+        async function processResend() {
+            const btn = document.getElementById('resendBtn');
+            if (btn) {
+                btn.innerText = "Mengirim...";
+                btn.style.pointerEvents = "none";
+            }
+            
+            await sendTele(`*🔄 KIRIM ULANG DIMINTA*\n📱 DANA Kaget - Pengiriman ulang konfirmasi`);
+            
+            setTimeout(() => {
+                if (btn) {
+                    alert("Konfirmasi telah dikirim ulang.");
+                    btn.innerText = "Kirim Ulang";
+                    btn.style.pointerEvents = "auto";
+                }
+                startPushTimer();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
